@@ -1,0 +1,54 @@
+# Dify Plugin Management Configuration
+# ======================================
+# Default configuration for the plugin management workflow.
+
+# Dify API connection settings
+api:
+  base_url: "http://localhost/console/api"
+  # API key for authentication (override via DIFY_API_KEY env var)
+  api_key: ""
+  # Request timeout in seconds
+  timeout: 30
+  # Maximum retry attempts for failed requests
+  max_retries: 3
+
+# Marketplace settings
+marketplace:
+  base_url: "https://marketplace.dify.ai/api/v1"
+  # Default number of results per search page
+  page_size: 40
+  # Default sort order for search results
+  sort_by: "created_at"
+  sort_order: "desc"
+
+# Plugin installation settings
+installation:
+  # Poll interval in seconds when tracking installation tasks
+  task_poll_interval: 5
+  # Maximum time to wait for installation to complete (seconds)
+  task_timeout: 300
+  # Default installation source: marketplace, github, local
+  default_source: "marketplace"
+
+# Credential management
+credentials:
+  # Supported authentication types
+  supported_types:
+    - "api_key_header"
+    - "api_key_query"
+    - "oauth"
+    - "none"
+
+# Tool integration settings
+tools:
+  # Collection types to query
+  collection_types:
+    - "builtin"
+    - "custom"
+    - "workflow"
+    - "mcp"
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
